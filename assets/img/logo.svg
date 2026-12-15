@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="168" height="36" viewBox="0 0 168 36" role="img" aria-label="YourBrand">
+  <rect x="0" y="2" width="32" height="32" rx="9" fill="#0B2545"/>
+  <path d="M9 23l6-10 4 6 4-4" fill="none" stroke="#FF9933" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="24" cy="12" r="2.6" fill="#FF9933"/>
+  <text x="42" y="25" font-family="Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-size="20" font-weight="800" fill="#0B2545">YourBrand<tspan fill="#FF9933">.</tspan></text>
+</svg>
