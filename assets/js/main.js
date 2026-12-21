@@ -73,7 +73,7 @@ const SITE_CONFIG = {
   };
 
   // Scroll reveal (works on every page that uses these components)
-  const revealSel = ".section-head, .card, .problem, .steps li, .tile, .why-list li, .plan, .faq-item, .case, .svc-block, .stat, .desk, .founders > *, .cta-inner, .person, .values, .contact-card, .form, .tabs";
+  const revealSel = ".section-head, .card, .problem, .steps li, .tile, .why-list li, .plan, .faq-item, .case, .svc-block, .stat, .desk, .founders > *, .cta-inner, .person, .values, .contact-card, .form, .tabs, .design, .finder, .domain-inner";
   const groups = new Map();
   document.querySelectorAll(revealSel).forEach((el) => {
     if (el.closest(".hero")) return;
@@ -151,10 +151,210 @@ const SITE_CONFIG = {
     });
   });
 
+  // Mega menus: hover on desktop, button everywhere
+  const megas = [...document.querySelectorAll(".has-mega")];
+  const setMega = (li, open) => {
+    li.classList.toggle("open", open);
+    li.querySelector(".mega-btn").setAttribute("aria-expanded", String(open));
+  };
+  const wide = window.matchMedia("(min-width: 1021px)");
+  const canHover = window.matchMedia("(hover: hover) and (min-width: 1021px)");
+  megas.forEach((li) => {
+    li.querySelector(".mega-btn").addEventListener("click", (e) => {
+      // a mouse user already opened it by hovering, so a click shouldn't close it
+      const open = canHover.matches && e.detail > 0 ? true : !li.classList.contains("open");
+      megas.forEach((m) => setMega(m, m === li && open));
+    });
+    li.addEventListener("mouseenter", () => { if (canHover.matches) megas.forEach((m) => setMega(m, m === li)); });
+    li.addEventListener("mouseleave", () => { if (canHover.matches) setMega(li, false); });
+    li.addEventListener("focusout", (e) => { if (wide.matches && e.relatedTarget && !li.contains(e.relatedTarget)) setMega(li, false); });
+    li.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape" || !li.classList.contains("open")) return;
+      setMega(li, false);
+      li.querySelector(".mega-btn").focus();
+    });
+    li.querySelectorAll(".mega a").forEach((a) => a.addEventListener("click", () => setMega(li, false)));
+  });
+  document.addEventListener("click", (e) => {
+    if (wide.matches) megas.forEach((li) => { if (!li.contains(e.target)) setMega(li, false); });
+  });
+
+  // Names used by the designs, plan finder and contact form
+  const TYPES = {
+    clinics: { label: "Clinic", industry: "Clinic / healthcare" },
+    coaching: { label: "Coaching institute", industry: "Coaching / education" },
+    restaurants: { label: "Restaurant or café", industry: "Restaurant / food" },
+    "real-estate": { label: "Real estate", industry: "Real estate" },
+    manufacturers: { label: "Manufacturer", industry: "Manufacturing / export" },
+    salons: { label: "Salon, gym or spa", industry: "Salon / gym / wellness" },
+    retail: { label: "Shop or D2C brand", industry: "Retail / D2C" },
+    professionals: { label: "CA, legal or consultant", industry: "Professional services" },
+    other: { label: "Something else", industry: "Other" }
+  };
+
+  // Sample designs: filter by goal
+  const filters = [...document.querySelectorAll("[data-filter]")];
+  filters.forEach((btn) => btn.addEventListener("click", () => {
+    let shown = 0;
+    filters.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+    document.querySelectorAll(".design-grid .design").forEach((card) => {
+      const on = btn.dataset.filter === "all" || card.dataset.tags.split(" ").includes(btn.dataset.filter);
+      card.hidden = !on;
+      if (on) shown++;
+    });
+    document.getElementById("filter-count").textContent = shown + (shown === 1 ? " design" : " designs");
+  }));
+
+  // Sample designs: preview with the visitor's own name and colour
+  const preview = document.getElementById("preview");
+  if (preview) {
+    const COLOURS = [["Teal", "#0F766E"], ["Blue", "#1E4E79"], ["Plum", "#8A2F5D"], ["Brick", "#9F2D20"], ["Charcoal", "#2B333D"]];
+    const stage = preview.querySelector(".preview-stage");
+    const nameInput = document.getElementById("preview-name");
+    const swatches = preview.querySelector(".swatches");
+    const use = document.getElementById("preview-use");
+    const views = [...preview.querySelectorAll("[data-view]")];
+    let key = "", placeholder = "", view = innerWidth < 600 ? "mobile" : "desktop";
+
+    const update = () => {
+      const site = stage.querySelector(".site");
+      const name = nameInput.value.trim();
+      const picked = swatches.querySelector('[aria-pressed="true"]');
+      site.querySelector(".s-name").textContent = name || placeholder;
+      site.style.setProperty("--c", picked.dataset.colour);
+      stage.firstElementChild.classList.toggle("is-mobile", view === "mobile");
+      views.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === view)));
+      const q = new URLSearchParams({ design: key, colour: picked.dataset.name });
+      if (name) q.set("business", name);
+      use.href = "contact.html?" + q;
+    };
+    const press = (btn) => [...swatches.children].forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+
+    const open = (card) => {
+      key = card.dataset.design;
+      const frame = card.querySelector(".frame").cloneNode(true);
+      placeholder = frame.querySelector(".s-name").textContent;
+      const original = frame.querySelector(".site").style.getPropertyValue("--c").trim();
+      nameInput.placeholder = placeholder;
+      document.getElementById("preview-title").textContent = card.querySelector("h3").textContent;
+      stage.replaceChildren(frame);
+      swatches.replaceChildren(...[["Original", original], ...COLOURS.filter((c) => c[1] !== original)].map(([name, hex]) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "swatch";
+        b.dataset.name = name;
+        b.dataset.colour = hex;
+        b.style.setProperty("--sw", hex);
+        b.setAttribute("aria-label", name);
+        b.title = name;
+        b.addEventListener("click", () => { press(b); update(); });
+        return b;
+      }));
+      press(swatches.firstElementChild);
+      update();
+      preview.showModal();
+      document.documentElement.style.overflow = "hidden";
+      stage.scrollTop = 0;
+    };
+
+    nameInput.addEventListener("input", update);
+    views.forEach((b) => b.addEventListener("click", () => { view = b.dataset.view; update(); }));
+    preview.querySelector("[data-close]").addEventListener("click", () => preview.close());
+    preview.addEventListener("click", (e) => { if (e.target === preview) preview.close(); });
+    preview.addEventListener("close", () => {
+      document.documentElement.style.overflow = "";
+      if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    });
+    document.querySelectorAll("[data-preview]").forEach((b) => b.addEventListener("click", () => open(b.closest(".design"))));
+
+    // Links such as designs.html#clinics open that design directly
+    const fromHash = () => {
+      const card = [...document.querySelectorAll(".design-grid .design")].find((c) => "#" + c.id === location.hash);
+      if (card && !preview.open) open(card);
+    };
+    addEventListener("hashchange", fromHash);
+    fromHash();
+  }
+
+  // Plan finder. Keep names and prices the same as pricing.html.
+  const PLANS = {
+    website: { name: "Presence Starter", price: "from ₹12,000, then ₹999/month", why: "A mobile website of up to 5 pages, with your domain, business email and Google profile set up. If you need more pages, Growth Partner covers up to 15." },
+    google: { name: "Growth Partner", price: "from ₹25,000, then from ₹4,999/month", why: "Service and area pages, Google profile management and a system for collecting reviews, which together help nearby customers find you." },
+    enquiries: { name: "Automate & Grow", price: "from ₹40,000, then from ₹9,999/month", why: "WhatsApp automation, booking or CRM setup and an AI chat assistant, plus everything in Growth Partner." },
+    sell: { name: "Commerce", price: "from ₹50,000, then from ₹7,999/month", why: "An online store for up to 50 products, with UPI, card and COD payments, shipping and GST-ready invoices." },
+    all: { name: "Digital & AI Department", price: "custom monthly retainer", why: "Everything we offer, managed for you, including ads and staff training, with priority support and a monthly strategy meeting." }
+  };
+  const SITE_NOTES = {
+    none: "You're starting fresh, so we'll set up your domain and hosting too.",
+    old: "The free audit will show whether to improve your current site or rebuild it.",
+    ok: "Your site already works, so ask us to quote only for what's missing."
+  };
+  const finder = document.getElementById("finder-form");
+  if (finder) {
+    const out = document.getElementById("finder-result");
+    const el = (tag, text, cls) => {
+      const n = document.createElement(tag);
+      n.textContent = text;
+      if (cls) n.className = cls;
+      return n;
+    };
+    const link = (text, href, cls) => { const a = el("a", text, cls); a.href = href; return a; };
+    finder.addEventListener("submit", (e) => e.preventDefault());
+    const show = () => {
+      const a = Object.fromEntries(new FormData(finder));
+      const left = 3 - Object.keys(a).length;
+      if (left) {
+        if (left < 3) out.querySelector("h3").textContent = left === 1 ? "One more answer" : "Two more answers";
+        return;
+      }
+      const plan = PLANS[a.goal];
+      const q = new URLSearchParams({ plan: plan.name, type: a.type });
+      out.replaceChildren(
+        el("p", "We'd suggest"),
+        el("h3", plan.name),
+        el("p", plan.price, "finder-price"),
+        el("p", plan.why),
+        el("p", SITE_NOTES[a.site]),
+        link("Get a quote for this plan", "contact.html?" + q, "btn btn-primary"),
+        a.type === "other" ? link("Browse sample designs", "designs.html") : link("See a sample design for your business", "designs.html#" + a.type)
+      );
+    };
+    finder.addEventListener("change", show);
+    addEventListener("pageshow", show); // answers can be restored by the back button
+  }
+
+  // Contact form: carry over the plan, design or web address the visitor picked
+  function prefillContact(form) {
+    const q = new URLSearchParams(location.search);
+    const get = (k) => (q.get(k) || "").trim().slice(0, 80);
+    const typeKey = get("design") || get("type");
+    const type = Object.keys(TYPES).includes(typeKey) ? TYPES[typeKey] : null;
+    const parts = [];
+    if (get("plan")) parts.push(get("plan") + " plan");
+    if (get("design") && type) parts.push(type.label + " design" + (get("colour") ? " (" + get("colour").toLowerCase() + " colour)" : ""));
+    if (get("domain")) parts.push("web address " + get("domain"));
+    if (type) form.elements.industry.value = type.industry;
+    if (get("business")) form.elements.business.value = get("business");
+    if (!parts.length) return;
+
+    if (get("design") || get("domain")) form.querySelector('[name="services"][value="Website"]').checked = true;
+    const box = document.getElementById("picked");
+    const start = document.getElementById("f-start");
+    start.value = parts.join(", ");
+    document.getElementById("picked-text").textContent = start.value;
+    box.hidden = false;
+    document.getElementById("picked-clear").addEventListener("click", () => {
+      start.value = "";
+      box.hidden = true;
+      document.getElementById("f-name").focus();
+    });
+  }
+
   // Free audit form -> WhatsApp (and optionally Formspree)
   const form = document.getElementById("audit-form");
   if (!form) return;
   const note = document.getElementById("form-note");
+  prefillContact(form);
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -175,8 +375,9 @@ const SITE_CONFIG = {
     const d = Object.fromEntries(fd.entries());
     const services = fd.getAll("services");
     const lines = [
-      "Hi! I'd like a free online presence audit.",
+      d.starting_point ? "Hi! I'd like to get started with YourBrand." : "Hi! I'd like a free online presence audit.",
       "",
+      d.starting_point ? "Starting with: " + d.starting_point : "",
       services.length ? "Interested in: " + services.join(", ") : "",
       "Name: " + d.name,
       "Business: " + d.business,

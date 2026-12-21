@@ -26,7 +26,10 @@
     <a class="logo" href="index.html" aria-label="YourBrand home"><img src="assets/img/logo.svg" alt="YourBrand" width="168" height="36"></a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
     <nav id="site-nav" class="site-nav" aria-label="Main">
-      <ul><li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li><a href="industries.html">Industries</a></li><li><a href="work.html">Our Work</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="about.html">About</a></li></ul>
+      <ul><li><a href="index.html">Home</a></li>
+        <li class="has-mega"><a href="services.html">Services</a><button class="mega-btn" type="button" aria-expanded="false" aria-controls="mega-services" aria-label="Show services menu"><svg class="ico sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="mega" id="mega-services"><div class="mega-links"><a href="services.html#websites"><strong>Websites</strong><small>Fast, mobile-first, built for enquiries</small></a><a href="services.html#google"><strong>Google &amp; local SEO</strong><small>Show up when nearby customers search</small></a><a href="services.html#automation"><strong>WhatsApp &amp; AI automation</strong><small>Instant replies, reminders, follow-ups</small></a><a href="services.html#ads"><strong>Google &amp; Meta ads</strong><small>Targeted campaigns, clear reports</small></a><a href="services.html#care"><strong>Care plans</strong><small>Hosting, security, backups, edits</small></a><a href="services.html#ai"><strong>AI for your business</strong><small>Tools and training for your team</small></a></div><a class="mega-promo" href="index.html#plan-finder"><strong>Not sure what you need?</strong><small>Answer 3 questions and see which plan fits.</small></a></div></li>
+        <li class="has-mega"><a href="industries.html">Industries</a><button class="mega-btn" type="button" aria-expanded="false" aria-controls="mega-industries" aria-label="Show industries menu"><svg class="ico sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="mega" id="mega-industries"><div class="mega-links"><a href="industries.html#clinics"><strong>Clinics &amp; doctors</strong></a><a href="industries.html#coaching"><strong>Coaching &amp; schools</strong></a><a href="industries.html#restaurants"><strong>Restaurants &amp; cafés</strong></a><a href="industries.html#real-estate"><strong>Real estate</strong></a><a href="industries.html#manufacturers"><strong>Manufacturers &amp; exporters</strong></a><a href="industries.html#salons"><strong>Salons, gyms &amp; wellness</strong></a><a href="industries.html#retail"><strong>Retail &amp; D2C brands</strong></a><a href="industries.html#professionals"><strong>CA, legal &amp; professionals</strong></a></div><a class="mega-promo" href="designs.html"><strong>See sample designs</strong><small>Preview a website for your type of business.</small></a></div></li>
+        <li><a href="designs.html">Designs</a></li><li><a href="work.html">Our Work</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="about.html">About</a></li></ul>
       <div class="nav-cta">
         <a class="nav-phone" href="tel:+910000000000"><svg class="ico sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5l3 .5 1.2 4-2 1.5a12 12 0 0 0 5.8 5.8l1.5-2 4 1.2.5 3c-.3 1.2-1.4 2-2.6 2A16 16 0 0 1 4.5 6.1c0-1.2.8-2.3 2-2.6z"/></svg> +91 XXXXX XXXXX</a>
         <a class="btn btn-primary btn-sm" href="contact.html">Get Free Audit</a>
@@ -44,6 +47,7 @@
 </section>
 <section class="section"><div class="container contact-grid">
   <form class="form" id="audit-form" novalidate>
+    <div class="picked" id="picked" hidden><p><strong>Starting with:</strong> <span id="picked-text"></span></p><button type="button" id="picked-clear">Remove</button><input type="hidden" name="starting_point" id="f-start"></div>
     <fieldset class="check-grid">
       <legend>What do you need? (pick any)</legend>
       <label><input type="checkbox" name="services" value="Website"><span>Website</span></label>
@@ -108,6 +112,7 @@
       <h3>Company</h3>
       <ul>
         <li><a href="about.html">About us</a></li>
+        <li><a href="designs.html">Sample designs</a></li>
         <li><a href="work.html">Our work</a></li>
         <li><a href="pricing.html">Pricing</a></li>
         <li><a href="contact.html">Contact</a></li>

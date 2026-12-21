@@ -13,6 +13,7 @@ Brand colours: navy blue `#0B2545`, royal blue `#1E5AA8`, saffron `#FF9933`.
 ├── index.html          Home page
 ├── services.html       Services (websites, Google/SEO, WhatsApp & AI, ads, care plans, AI)
 ├── industries.html     Industries we serve
+├── designs.html        Sample designs visitors can preview with their own name and colours
 ├── work.html           Case studies (placeholder cards to replace)
 ├── pricing.html        Packages and prices
 ├── about.html          Our story and founders
@@ -59,6 +60,13 @@ Then also:
 8. **Booking link:** in `contact.html`, replace `https://calendly.com/` with your Calendly, Cal.com or Zoho Bookings link.
 9. **Legal pages:** have a lawyer review `privacy.html` and `terms.html` before going live, and remove the "Template only" notes.
 10. **GSTIN / Udyam** in the footer: add them once registered, or delete that line.
+
+11. **Plan finder:** if you change plan names or prices, also update `PLANS` in `assets/js/main.js` so the home page plan finder matches.
+
+### Sample designs
+Each design in `designs.html` is one `<article class="design">` block, drawn with HTML and CSS (no images). Edit its text there, and its
+default colour in `style="--c:#..."`. Three of them are repeated on the home page. They are labelled as samples; keep client work in `work.html`.
+Links can pre-fill the contact form: `contact.html?plan=Commerce`, `?design=clinics`, `?domain=mybusiness.in`.
 
 ### Changing colours
 Open `assets/css/style.css`. All colours are at the top under `:root`. Change them there and the whole site updates.
