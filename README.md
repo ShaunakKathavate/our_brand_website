@@ -50,8 +50,7 @@ Use **Find and Replace across all files** in VS Code (`Ctrl+Shift+H` on Windows,
 Then also:
 
 1. **Text in square brackets** like `[Founder 1 name]`, `[Office address]` and `[Write 2–3 short paragraphs…]`: search for `[` and fill each one in.
-2. **Founder photos:** put photos in `assets/img/` (e.g. `founder1.jpg`) and replace the `<div class="photo-ph">…</div>` placeholders in `index.html` and `about.html` with
-   `<img src="assets/img/founder1.jpg" alt="Founder name" class="photo-ph" loading="lazy">`.
+2. **Founder photos:** done for both founders (`assets/img/founders/`). To replace one, keep a 4:5 portrait crop under 200 KB with the same file name.
 3. **Prices** in `pricing.html` and the home page: adjust to your real prices.
 4. **Case studies** in `work.html`: replace the placeholder cards with real projects (with client permission) and delete the yellow "For the founders" note.
 5. **Logo:** `assets/img/logo.svg`, `logo-light.svg` and `favicon.svg` are simple starter logos. Replace them with your final logo (same file names).
