@@ -1,5 +1,5 @@
 /* =========================================================
-   YourBrand – main stylesheet
+   ChronoSoph Technologies – main stylesheet
    Brand colours: navy blue + saffron. Change them in :root.
    ========================================================= */
 :root {
@@ -67,7 +67,7 @@ ul { padding: 0; margin: 0; list-style: none; }
 /* ---------- Header ---------- */
 .site-header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.94); backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid var(--line); }
 .nav-wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 24px; }
-.logo img { height: 36px; width: auto; }
+.logo img { height: 40px; width: auto; }
 .site-nav { display: flex; align-items: center; gap: 28px; }
 .site-nav ul { display: flex; gap: 22px; }
 .site-nav a { color: var(--text); text-decoration: none; font-weight: 500; font-size: .96rem; }
@@ -285,7 +285,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--b
 .site-footer ul { display: grid; gap: 8px; }
 .site-footer a { color: rgba(255,255,255,.8); text-decoration: none; }
 .site-footer a:hover { color: var(--saffron); }
-.site-footer img { margin-bottom: 16px; height: 36px; width: auto; }
+.site-footer img { margin-bottom: 16px; height: 40px; width: auto; }
 .muted-light { color: rgba(255,255,255,.65); }
 .site-footer .contact-list .ico { color: var(--saffron); }
 .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; border-top: 1px solid rgba(255,255,255,.12); padding: 20px 0; font-size: .88rem; }

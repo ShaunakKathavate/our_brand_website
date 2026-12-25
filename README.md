@@ -1,4 +1,4 @@
-# YourBrand: Agency Website
+# ChronoSoph Technologies: Agency Website
 
 The website for our digital growth agency for micro, small and medium businesses.
 It's a plain HTML/CSS/JavaScript site with **no build step**, so it can be hosted free on **GitHub Pages**.
@@ -28,7 +28,7 @@ Brand colours: navy blue `#0B2545`, royal blue `#1E5AA8`, saffron `#FF9933`.
 └── assets/
     ├── css/style.css   All styling (colours at the top in :root)
     ├── js/main.js      Menu, form and WhatsApp settings
-    └── img/            Logo, white logo, favicon, social share image
+    └── img/            Logo (logo.png, for light backgrounds), logo-light.png (for dark backgrounds), favicons, social share image
 ```
 
 ---
@@ -39,7 +39,6 @@ Use **Find and Replace across all files** in VS Code (`Ctrl+Shift+H` on Windows,
 
 | Find | Replace with |
 |---|---|
-| `YourBrand` | Your business name |
 | `yourbrand.in` | Your domain (e.g. `mybusiness.in`) |
 | `hello@yourbrand.in` | Your business email (replaced automatically by the line above if the domain matches) |
 | `+91 XXXXX XXXXX` | Your phone number as shown to visitors |
@@ -53,7 +52,7 @@ Then also:
 2. **Founder photos:** done for both founders (`assets/img/founders/`). To replace one, keep a 4:5 portrait crop under 200 KB with the same file name.
 3. **Prices** in `pricing.html` and the home page: adjust to your real prices.
 4. **Case studies** in `work.html`: replace the placeholder cards with real projects (with client permission) and delete the yellow "For the founders" note.
-5. **Logo:** `assets/img/logo.svg`, `logo-light.svg` and `favicon.svg` are simple starter logos. Replace them with your final logo (same file names).
+5. **Logo:** `assets/img/logo.png` is the ChronoSoph Technologies logo for light backgrounds (the header). `logo-light.png` is the same logo with white lettering for dark backgrounds (the footer). `favicon.png` and `apple-touch-icon.png` are the C mark on its own.
 6. **Social share image:** replace `assets/img/og-image.png` (1200×630 px) with one showing your real name.
 7. **Map:** in `contact.html`, change `q=India` in the Google Maps link to your office address, e.g. `q=Your+Office+Name+City`.
 8. **Booking link:** in `contact.html`, replace `https://calendly.com/` with your Calendly, Cal.com or Zoho Bookings link.

@@ -1,4 +1,4 @@
-/* YourBrand – site scripts (no libraries needed) */
+/* ChronoSoph Technologies – site scripts (no libraries needed) */
 
 /* ===== SETTINGS: change these ===== */
 const SITE_CONFIG = {
@@ -375,7 +375,7 @@ const SITE_CONFIG = {
     const d = Object.fromEntries(fd.entries());
     const services = fd.getAll("services");
     const lines = [
-      d.starting_point ? "Hi! I'd like to get started with YourBrand." : "Hi! I'd like a free online presence audit.",
+      d.starting_point ? "Hi! I'd like to get started with ChronoSoph Technologies." : "Hi! I'd like a free online presence audit.",
       "",
       d.starting_point ? "Starting with: " + d.starting_point : "",
       services.length ? "Interested in: " + services.join(", ") : "",
